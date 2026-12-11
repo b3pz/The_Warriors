@@ -730,6 +730,7 @@ var W = window.W;
       from.fury = Math.min(100, from.fury + C.FURY_GAIN_KO);
       this.world.score[from.cpu ? 0 : from.slot] += this.def.elite ? 1500 : 300;
       this.world.stats.kos++;
+      if (!from.cpu && !W.AutoPilot?.active) window.b3pzChallenge?.();
       var others = this.world.enemies.some(function (o) { return o !== this && o.alive() && o.hp > 0; }, this);
       this.world.emit('enemyko', { x: this.x, y: this.y, elite: !!this.def.elite, last: !others });
     }
